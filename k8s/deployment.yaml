@@ -1,3 +1,4 @@
+
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -21,7 +22,6 @@ spec:
       labels:
         app.kubernetes.io/name: access-service
     spec:
-      imagePullPolicy: Always
       containers:
         - name: access-service
           image: ghcr.io/abdelrahmanhamed123/access-service:latest
@@ -84,7 +84,6 @@ spec:
       labels:
         app.kubernetes.io/name: project-service
     spec:
-      imagePullPolicy: Always
       containers:
         - name: project-service
           image: ghcr.io/abdelrahmanhamed123/project-service:latest
@@ -147,7 +146,6 @@ spec:
       labels:
         app.kubernetes.io/name: dependency-service
     spec:
-      imagePullPolicy: Always
       containers:
         - name: dependency-service
           image: ghcr.io/abdelrahmanhamed123/dependency-service:latest
@@ -210,7 +208,6 @@ spec:
       labels:
         app.kubernetes.io/name: risk-ai
     spec:
-      imagePullPolicy: Always
       containers:
         - name: risk-ai
           image: ghcr.io/abdelrahmanhamed123/risk-ai:latest
@@ -273,7 +270,6 @@ spec:
       labels:
         app.kubernetes.io/name: reports-service
     spec:
-      imagePullPolicy: Always
       containers:
         - name: reports-service
           image: ghcr.io/abdelrahmanhamed123/reports-service:latest
