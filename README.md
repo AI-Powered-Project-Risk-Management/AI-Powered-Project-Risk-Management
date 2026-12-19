@@ -19,6 +19,7 @@ An AI-assisted project risk management platform designed to help teams organize 
 - [Testing and Monitoring Evidence](#testing-and-monitoring-evidence)
 - [Security Notes](#security-notes)
 - [Project Links](#project-links)
+- [Release](#release)
 
 ---
 
@@ -42,7 +43,7 @@ The repository contains five backend services, Docker configurations, Kubernetes
 
 | Team Member | Assigned Service | Main Responsibilities |
 |---|---|---|
-| **Abdelrahman Hamed** | `access-service` | Authentication, user access, roles, permissions, account lifecycle, and activity/audit logs. |
+| **Abdelrahman Mahmoud** | `access-service` | Authentication, user access, roles, permissions, account lifecycle, and activity/audit logs. |
 | **Mohamed Sedeek** | `project-service` | Project management, milestones, tasks, deadlines, assignments, and progress tracking. |
 | **Omar Abdou** | `dependency-service` | Task dependencies, workload analysis, critical-path calculations, graph validation, and cycle detection. |
 | **Mazen Essam** | `risk-ai` | AI-assisted delay prediction, risk assessment, explanations, and model evaluation. |
@@ -337,12 +338,12 @@ The GitHub Actions workflow is the pipeline that includes the GHCR publishing an
 
 ## Agile Progress: Burndown and Velocity
 
-The project backlog and sprint progress are managed in Jira.
+The project uses Jira Scrum boards to manage the product backlog, sprint planning, progress tracking, and burndown reporting.
 
 **Jira Board:**  
 [APPRM Jira Board](https://abdelrahman-tem.atlassian.net/jira/software/projects/APPRM/boards/3/backlog)
 
-### Baseline Planning
+### Project Planning Baseline
 
 | Metric | Value |
 |---|---:|
@@ -351,22 +352,62 @@ The project backlog and sprint progress are managed in Jira.
 | Non-functional requirement packages | 4 |
 | Non-functional story points | 13 SP |
 | Total baseline backlog | 222 SP |
-| Planned sprints | 18 |
-| Nominal planned capacity | 12.5 SP per sprint |
+| Planned duration | 18 sprints |
+| Nominal sprint capacity | 12.5 SP |
 
-### Recorded Sprint Velocity
+### Sprint Plan and Velocity
 
-| Sprint | Completed Story Points | Status |
-|---|---:|---|
-| Sprint 1 | 10 SP | Completed |
-| Sprint 2 | 16 SP | Completed |
-| Average of recorded sprints | 13 SP | Based on Sprints 1–2 |
+The following table separates the original planned sprint scope from verified completed work.
 
-The PM3 evidence package includes Jira burndown screenshots for Sprints 1–6. The exact numerical velocity values for Sprints 3–6 and later sprints should be read from the Jira sprint reports rather than estimated.
+| Sprint | Planned Story Points | Actual Completed SP | Ideal Remaining SP | Actual Status |
+|---|---:|---:|---:|---|
+| S01 | 10 | 10 | 209.67 | Completed |
+| S02 | 16 | 16 | 197.33 | Completed |
+| S03 | 8 | Not reported | 185.00 | Not verified |
+| S04 | 10 | Not reported | 172.67 | Updated Jira backlog: 18 SP |
+| S05 | 8 | Not reported | 160.33 | Updated Jira backlog: 8 SP |
+| S06 | 13 | Not reported | 148.00 | Updated Jira backlog: 13 SP |
+| S07 | 5 | Not reported | 135.67 | Not verified |
+| S08 | 13 | Not reported | 123.33 | Not verified |
+| S09 | 8 | Not reported | 111.00 | Not verified |
+| S10 | 13 | Not reported | 98.67 | Not verified |
+| S11 | 8 | Not reported | 86.33 | Not verified |
+| S12 | 10 | Not reported | 74.00 | Not verified |
+| S13 | 13 | Not reported | 61.67 | Not verified |
+| S14 | 13 | Not reported | 49.33 | Not verified |
+| S15 | 10 | Not reported | 37.00 | Not verified |
+| S16 | 13 | Not reported | 24.67 | Not verified |
+| S17 | 16 | Not reported | 12.33 | Not verified |
+| S18 | 25 | Not reported | 0.00 | Not verified |
 
-### Sprint Reporting
+**Important:** Planned story points and ideal remaining points are based on the original project proposal. The latest Jira backlog evidence shows revised scope totals for Sprints 4–6. These revised values are reported separately and are not treated as completed velocity.
 
-For the complete sprint-by-sprint burndown and velocity history, use the Jira board and its sprint reports. Only verified completed story points should be reported as actual velocity; planned capacity and incomplete sprints must not be presented as completed work.
+### Verified Sprint Velocity
+
+| Metric | Result |
+|---|---:|
+| Sprint 1 actual velocity | 10 SP |
+| Sprint 2 actual velocity | 16 SP |
+| Total completed points | 26 SP |
+| Average actual velocity | 13.0 SP/sprint |
+| Remaining baseline scope | 196 SP |
+| Required average for the remaining 16 planned sprints | 12.25 SP/sprint |
+
+Both completed sprints reached zero remaining story points according to the PM2 Jira burndown evidence.
+
+### Burndown Reporting
+
+The proposal defines an ideal burndown baseline that decreases the original 222 SP backlog evenly across 18 sprints.
+
+The PM2 submission documents actual completion for Sprints 1 and 2. The PM3 submission includes Jira burndown chart evidence for Sprints 1–6 and updated backlog screenshots.
+
+Actual remaining points and completed velocity for later sprints must be taken from the corresponding Jira sprint reports. Planned values must not be interpreted as actual delivery.
+
+### Sprint Evidence
+
+- PM2: Sprint 1 and Sprint 2 burndown charts and completed velocity calculations.
+- PM3: Jira burndown chart captures for Sprints 1–6 and updated backlog evidence.
+- Jira: The live project board and sprint reports provide the latest sprint status.
 
 ---
 
