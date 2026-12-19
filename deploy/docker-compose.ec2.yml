@@ -1,0 +1,45 @@
+# APPRM - deployment on AWS EC2 (pulls the images built by GitHub Actions from GHCR)
+x-apprm-service: &apprm-service
+  restart: unless-stopped
+  pull_policy: always
+  environment:
+    APP_ENV: ec2
+    LOG_LEVEL: info
+    JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+    interval: 10s
+    timeout: 3s
+    retries: 3
+    start_period: 10s
+
+services:
+  access-service:
+    <<: *apprm-service
+    image: ghcr.io/abdelrahmanhamed123/access-service:latest
+    ports:
+      - "8001:8000"
+
+  project-service:
+    <<: *apprm-service
+    image: ghcr.io/abdelrahmanhamed123/project-service:latest
+    ports:
+      - "8002:8000"
+
+  dependency-service:
+    <<: *apprm-service
+    image: ghcr.io/abdelrahmanhamed123/dependency-service:latest
+    ports:
+      - "8003:8000"
+
+  risk-ai:
+    <<: *apprm-service
+    image: ghcr.io/abdelrahmanhamed123/risk-ai:latest
+    ports:
+      - "8004:8000"
+
+  reports-service:
+    <<: *apprm-service
+    image: ghcr.io/abdelrahmanhamed123/reports-service:latest
+    ports:
+      - "8005:8000"
